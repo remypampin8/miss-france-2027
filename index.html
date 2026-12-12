@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Pronostics Miss France 2027</title>
+<meta property="og:title" content="Pronostics Miss France 2027"><meta property="og:description" content="Entre ton prénom, choisis tes Miss et bats les autres."><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0a20;--panel:#611330;--line:#8a3a56;--ink:#fff3f2;--soft:#f3c3cc;--rose:#ffd9de;--wine:#4a0a20;--gold:#f0cb7d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:999px;background:none;padding:0 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.hero{background:radial-gradient(120% 160% at 82% 0,#9d2a4f 0,#6b1433 42%,var(--bg) 78%)}
+.hero .in{display:flex;align-items:center;gap:20px;padding-block:22px 18px}
+.hero svg{width:clamp(76px,15vw,132px);flex:none;margin-left:auto}
+h1{font-size:clamp(32px,6.4vw,52px)}.hero p{margin:8px 0 0;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--rose);color:var(--wine)}
+nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+nav button{border-radius:0;padding:8px 2px;min-height:56px;line-height:1.2;font-size:15px;border-bottom:4px solid transparent}
+nav button small{display:block;font-weight:400;font-size:13px}
+nav button[aria-current=true]{border-color:#b3194a;background:#fff0f1}
+#lg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px}#lg button{border:1px solid var(--line);border-radius:12px;padding:0 14px}#lg button[aria-pressed=true]{background:var(--gold);color:#3a0718;border-color:var(--gold)}
+#who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:16px 0}
+#who button{border:1px solid var(--line);padding:0 14px}#who button[aria-pressed=true]{background:var(--rose);color:var(--wine);border-color:var(--rose)}
+#who b{font-weight:700;margin-left:6px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-block:22px 16px}
+.top h2{font-size:clamp(26px,4.4vw,38px)}.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.seg{display:flex;background:#330515;border-radius:999px;padding:3px}.seg button{font-size:15px;padding:0 14px}.seg button[aria-pressed=true]{background:var(--gold);color:#3a0718}
+.note{background:var(--panel);border-radius:14px;padding:14px 16px;margin-block:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}}
+.card{background:var(--panel);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border-radius:0;background:linear-gradient(#a5395c,#6b1433);overflow:hidden;min-height:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.ph i{position:absolute;inset:0;display:grid;place-items:center;font:600 54px "Bodoni Moda",Georgia,serif;color:#f3c3cc}
+.sash{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:var(--gold);box-shadow:0 3px 10px #2a041166;display:grid;place-items:center;opacity:0}.sash svg{width:22px;fill:none;stroke:#3a0718;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.on .sash{opacity:1}.card.on{box-shadow:0 0 0 3px var(--gold)}
+.res .card.on{box-shadow:0 0 0 3px #fff}
+.tx{padding:10px 12px 4px}.tx h3{font-size:20px}.tx p{margin:3px 0 0;font-size:14px;color:var(--soft);line-height:1.35}
+.act{display:flex;gap:6px;padding:8px;margin-top:auto}
+.pick{flex:1;background:#7d2444;padding:0 6px;font-size:15px}.on .pick{background:var(--gold);color:#3a0718}
+.fav{width:44px;padding:0;background:#7d2444;display:grid;place-items:center;flex:none}.fav svg{width:24px;fill:none;stroke:var(--soft);stroke-width:1.6}
+.fav[aria-pressed=true]{background:var(--rose)}.fav[aria-pressed=true] svg{fill:#b3194a;stroke:#b3194a}
+button:disabled{cursor:default;opacity:.55}
+.rank{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;margin-top:auto}.rank button{padding:0;background:#7d2444;border-radius:10px;font-size:15px}.rank button[aria-pressed=true]{background:var(--gold);color:#3a0718}
+.rank svg{width:22px;vertical-align:middle;fill:currentColor}
+#g5 .grid{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+#bar{position:fixed;inset:auto 0 0;z-index:6;background:#330515;border-top:1px solid var(--line)}
+#bar .in{display:flex;align-items:center;gap:14px;min-height:64px;padding-block:8px}
+#bar b{font:600 26px "Bodoni Moda",Georgia,serif;white-space:nowrap}#bar span{flex:1;font-size:15px;line-height:1.3;color:var(--soft)}
+.go{background:var(--gold);color:#3a0718}.ghost{border:1px solid var(--line)}
+.empty{text-align:center;padding:48px 16px;background:var(--panel);border-radius:18px}.empty h3{font-size:28px;margin-bottom:10px}.empty p{max-width:48ch;margin:0 auto 18px;color:var(--soft)}
+.win{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:24px;align-items:center;background:var(--rose);color:var(--wine);border-radius:18px;overflow:hidden;margin-bottom:22px}.win h3{font-size:clamp(26px,4.6vw,44px)}.win p{margin:10px 0 0}.win>div:last-child{padding:18px 18px 18px 0}
+.pl{background:var(--panel);border-radius:16px;padding:16px 18px;margin-bottom:14px}.ph2{display:flex;align-items:baseline;gap:12px}.pl h3{flex:1;font-size:26px;overflow-wrap:anywhere}.pl strong{font:600 38px/1 "Bodoni Moda",Georgia,serif;color:var(--gold);white-space:nowrap}.pl strong small{font:400 15px Figtree,sans-serif}
+.meter{height:10px;border-radius:9px;background:#330515;margin:12px 0 6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold)}
+.r{display:grid;grid-template-columns:132px 1fr;gap:4px 14px;padding-block:10px;border-top:1px solid var(--line)}.r>b{font-weight:600}.r>b small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;color:var(--soft);align-items:center}.chips span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:14px}.chips .ok{background:var(--gold);border-color:var(--gold);color:#3a0718;font-weight:600}.chips .ko{text-decoration:line-through;opacity:.75}
+@media(max-width:560px){.r{grid-template-columns:1fr}.win{grid-template-columns:38% 1fr;gap:14px}.hero p{font-size:15px}}
+.rules{columns:2 280px;gap:32px;margin:0;padding-left:20px}.rules li{margin-bottom:8px;break-inside:avoid}
+footer{color:var(--soft);font-size:14px;padding-block:28px}footer a{color:var(--gold)}
+dialog{border:0;border-radius:20px;padding:0;background:var(--rose);color:var(--wine);width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#22030ecc}
+.f{display:grid;grid-template-columns:minmax(0,46%) 1fr}.f .ph{aspect-ratio:2/3;height:100%}.f .b{padding:22px;display:flex;flex-direction:column;gap:14px}.f h2{font-size:36px}.f p{margin:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{color:#8d1238}dd{margin:0;font-weight:600}
+dialog a{color:#8d1238}.nv{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.nv button{background:#fff;flex:1}
+#av{display:grid;gap:10px}.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.stars button{padding:0;border-radius:12px;background:#fff;font-size:18px}.stars .y{background:#f3a9ba}.stars [aria-pressed=true]{background:#b3194a;color:#fff}.qs{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#b3194a #f3c3cc}.qs button{white-space:nowrap;background:#fff;min-height:40px;padding:4px 12px;font-size:14px;line-height:1.2;border-radius:14px;text-align:left}.qs button[aria-pressed=true]{background:#b3194a;color:#fff}#avt{width:100%;min-height:46px;border-radius:12px;border:1px solid #b3194a;background:#fff;color:var(--wine);padding:0 14px;font-size:16px}.pv{font-size:14px}.mv{color:var(--gold)!important;overflow-wrap:anywhere}.mv:empty{display:none}
+#add,#join,#lig{max-width:440px}#add input,#join input,#lig input{width:100%;min-height:48px;border-radius:12px;border:1px solid #b3194a;background:#fff;color:var(--wine);padding:0 14px;font-size:16px;margin:12px 0}#add form,#join form,#lig form{padding:22px}#add .go,#join .go,#lig .go{background:#b3194a;color:#fff}
+@media(max-width:620px){.nv button{padding:0 8px}#g5 .ph{aspect-ratio:4/3}#g5 .ph img{object-position:50% 8%}.f{grid-template-columns:1fr}.f .ph{aspect-ratio:1/1;height:auto}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#fff;color:var(--wine);border-radius:12px;padding:10px 16px;z-index:9;font-weight:600;width:max-content;max-width:90vw}
+</style></head><body>
+<header class="hero"><div class="in"><div><h1>Pronostics Miss France 2027</h1><p>Samedi 12 décembre, 21 h 10 sur TF1, en direct du Futuroscope</p></div>
+<svg viewBox="0 0 140 96" aria-hidden="true"><path d="M14 78 6 30l26 22L48 16l22 30L92 16l16 36 26-22-8 48z" fill="#f0cb7d"/><path d="M14 78 6 30l26 22L48 16l22 30v32z" fill="#fbe6b4"/><path d="M14 74h112v12q-56 10-112 0z" fill="#d9a94e"/><g fill="#fff3f2"><circle cx="6" cy="27" r="6"/><circle cx="48" cy="12" r="7"/><circle cx="92" cy="12" r="7"/><circle cx="134" cy="27" r="6"/></g><path d="m70 40 10 14-10 14-10-14z" fill="#b3194a"/><path d="m70 40 10 14H60z" fill="#e0527c"/><g fill="#b3194a"><circle cx="36" cy="81" r="4"/><circle cx="70" cy="83" r="4"/><circle cx="104" cy="81" r="4"/></g></svg></div></header>
+<nav aria-label="Étapes"><div class="in" id="tabs"></div></nav>
+<main class="in"><div id="lg"></div><div id="who"></div><div id="msg" class="note" style="margin-top:16px" hidden></div><div id="view"></div></main>
+<footer class="in">Photos : <a href="https://miss-france.fr/concours/candidates">miss-france.fr</a>, © société Miss France. Infos : miss-france.fr et <a href="https://fr.wikipedia.org/wiki/Miss_France_2027">Wikipédia</a>. Les prénoms et les choix passent par ntfy.sh et s'effacent au bout de 12 heures. Jeu privé entre amis, sans lien avec l'organisation ni avec le vote officiel de TF1.</footer>
+<div id="bar"><div class="in"><b id="cnt"></b><span id="sta"></span><button class="go" id="next" hidden></button></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="fiche" aria-label="Fiche de la candidate"></dialog>
+<dialog id="join" aria-labelledby="jt"><form><h2 id="jt" style="font-size:30px">Qui joue ?</h2><p id="jp">Entrez votre prénom pour rejoindre la partie. Sur un autre téléphone, remettez le même prénom pour retrouver vos choix.</p><input id="jn" maxlength="20" placeholder="Votre prénom" aria-label="Votre prénom" autocomplete="given-name" required><div class="nv"><button class="go" id="jb">Jouer</button></div></form></dialog>
+<dialog id="lig" aria-labelledby="lt"><form><h2 id="lt" style="font-size:30px">Créer une ligue</h2><p>Chaque groupe a son classement et son lien. Vos choix comptent dans toutes vos ligues.</p><input id="ln" maxlength="24" placeholder="Nom de la ligue" aria-label="Nom de la ligue" autocomplete="off" required><div class="nv"><button type="button" id="lx">Annuler</button><button class="go">Créer</button></div></form></dialog>
+<dialog id="add" aria-labelledby="addt"><form><h2 id="addt" style="font-size:28px">Ajouter un joueur</h2><p>Pour quelqu'un sans téléphone : il vote sur le vôtre, sous son prénom.</p><input id="gname" maxlength="24" placeholder="Prénom" aria-label="Prénom" autocomplete="off"><div class="nv"><button type="button" id="gx">Annuler</button><button class="go">Ajouter</button></div></form></dialog>
+<script>
+
+{
+const T=new URLSearchParams(location.search).get('t')||"miss27-ff79edd6e8be8261c1",U='https://ntfy.sh/'+T,st={},L=[],seen=new Set();let loaded=false,last='',me=null;
+const $=s=>document.querySelector(s),W=ms=>new Promise(r=>setTimeout(r,ms));
+const fire=k=>loaded&&L.filter(l=>l.k==k).forEach(l=>l.f({docs:Object.keys(st).filter(p=>p.startsWith(k+'/')).map(p=>({id:p.slice(k.length+1),data:()=>st[p]})),metadata:{fromCache:false}}));
+const okP=p=>/^(votes|guests|results|leagues)\/[\w-]{1,60}$/.test(p);
+function take(m,quiet){if(m.event!='message'||seen.has(m.id))return;seen.add(m.id);last=m.id;try{const x=JSON.parse(m.message);if(!okP(x.p))return;if(x.d&&typeof x.d=='object')st[x.p]=x.d;else delete st[x.p];if(!quiet)fire(x.p.split('/')[0])}catch{}}
+async function poll(){const t=await(await fetch(U+'/json?poll=1&since='+(last||'all'))).text();t.split('\n').filter(Boolean).forEach(l=>{try{take(JSON.parse(l),1)}catch{}})}
+async function put(p,d){const r=await fetch(U,{method:'POST',body:JSON.stringify({p,d})}).catch(()=>null);if(!r||!r.ok)throw{code:'unavailable'};st[p]=d;if(!d)delete st[p];fire(p.split('/')[0])}
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const boot=(async()=>{for(let n=0;;n++){try{await poll();break}catch{await W(Math.min(8000,1000*2**n))}}loaded=true;
+ const es=new EventSource(U+'/sse?since='+(last||'all'));es.onmessage=e=>{try{take(JSON.parse(e.data))}catch{}};
+ const again=async()=>{if(document.hidden)return;try{await poll();['leagues','votes','guests','results'].forEach(fire)}catch{}};document.addEventListener('visibilitychange',again);setInterval(again,30000);
+ try{me=localStorage.missId}catch{}
+ if(!me||!st['votes/'+me])await new Promise(done=>{let sure='';const D=$('#join');D.addEventListener('cancel',e=>e.preventDefault());D.showModal();$('#jn').addEventListener('input',()=>{sure='';$('#jb').textContent='Jouer'});
+  $('#join form').addEventListener('submit',async e=>{e.preventDefault();const n=$('#jn').value.trim(),i=slug(n);if(!i)return;
+   if(st['votes/'+i]&&sure!=i){sure=i;$('#jp').textContent='Ce prénom joue déjà. Si c\'est vous, continuez. Sinon, ajoutez une initiale.';$('#jb').textContent='C\'est moi';return}
+   $('#jb').disabled=true;try{if(!st['votes/'+i])await put('votes/'+i,{n,r1:[],r2:[],r3:[null,null,null,null,null],fav:null});me=i;try{localStorage.missId=i}catch{}D.close();done()}catch{$('#jp').textContent='La connexion a échoué. Réessayez.'}$('#jb').disabled=false})})})();
+const PV='data/users/',pr=()=>{try{return JSON.parse(localStorage.missAvis||'{}')}catch{return{}}},pf=k=>L.filter(l=>l.k==k).forEach(l=>l.f({docs:Object.entries(pr()).filter(([p])=>p.startsWith(k+'/')).map(([p,d])=>({id:p.slice(k.length+1),data:()=>d})),metadata:{fromCache:false}})),pw=async(p,d)=>{const o=pr();if(d)o[p]=d;else delete o[p];try{localStorage.missAvis=JSON.stringify(o)}catch{throw{code:'full'}}pf(p.slice(0,p.lastIndexOf('/')))};
+const db={doc:p=>p.startsWith(PV)?{set:d=>pw(p,d),delete:()=>pw(p,null)}:({set:d=>put(p,d),delete:()=>put(p,null)}),collection:k=>({onSnapshot:f=>{L.push({k,f});boot.then(()=>k.startsWith(PV)?pf(k):fire(k))}})};
+const user={id:()=>boot.then(()=>me),can:async()=>true,profiles:async l=>Object.fromEntries(l.map(i=>[i,{name:String(st['votes/'+i]?.n||'')}]))};
+window.claude={use:async n=>n=='db'?db:user}
+}
+</script>
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=Object.fromEntries(MISS.map(m=>[m.id,m])),ids=MISS.map(m=>m.id);
+const CR='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 17 1.5 5l6 5L12 2l4.5 8 6-5L21 17z"/></svg>';
+const TABS=[['top-12','Top 12','12 sur 31'],['top-5','Top 5','5 sur 12'],['classement','Final','Classement'],['scores','Points','Le match']];
+const PL=['Miss France','1re dauphine','2e dauphine','3e dauphine','4e dauphine'];
+const Q=['Ça dégage !','Elle déboîte','Peut mieux faire','Presque aussi belle que ma femme','Elle plie les draps-housses du premier coup','Je lui confie mon chat et mon code wifi','Elle range le caddie des autres','Jean-Pierre Foucault a cligné deux fois','Validée par ma grand-mère et par le notaire','Présidente du syndic en deux réunions','La paix dans le monde, mais avec un tableau Excel','Je la suivrais dans un Ikea un samedi','Elle dit bonjour dans les salles d\'attente','Elle a lu les conditions générales','Même le jury a rentré le ventre','Mon beau-père la préfère déjà à moi'];
+const LP=new URLSearchParams(location.search).get('ligue');let LG=/^[\w-]{1,60}$/.test(LP||'')?LP:null,joined=false;
+const mine=()=>arr(S.votes[uid]?.l).filter(i=>S.leagues[i]),inL=v=>!LG||arr(v?.l).includes(LG);
+let S={votes:{},guests:{},results:{},avis:{},leagues:{}},ready={votes:0,guests:0,results:0},names={},uid=null,act=null,mode='vote',tab='top-12',db=null,user=null,can=null,dead=false,key='',pend={},tt;
+const t12=()=>ids.filter(i=>S.results[i]?.t12),t5=()=>ids.filter(i=>S.results[i]?.t5),pl=()=>[1,2,3,4,5].map(p=>ids.find(i=>S.results[i]?.place===p)||null);
+const lock=n=>n==1?t12().length>0:n==2?t5().length>0:pl().some(Boolean);
+const isOpen=n=>n==1||(n==2?t12().length==12:t5().length==5);
+const arr=x=>Array.isArray(x)?x:[];
+const vote=()=>act?S[act.k][act.id]||{}:{};
+const online=()=>db&&!dead&&can!==false&&ready.votes&&ready.guests&&ready.results&&act;
+const blank=()=>({r1:[],r2:[],r3:[null,null,null,null,null],fav:null});
+function toast(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,2800)}
+function score(v){const a=t12(),b=t5(),p=pl(),r=[0,0,0,0];
+ r[0]=arr(v.r1).filter(i=>a.includes(i)).length;r[1]=2*arr(v.r2).filter(i=>b.includes(i)).length;
+ p.forEach((i,n)=>{if(i&&arr(v.r3)[n]===i)r[2]+=n?2:5});
+ if(v.fav)r[3]=p[0]===v.fav?5:b.includes(v.fav)?2:0;return{r,t:r[0]+r[1]+r[2]+r[3]}}
+const players=()=>{const o=Object.keys(S.votes).filter(i=>i==uid||inL(S.votes[i])).map(id=>({k:'votes',id}));if(uid&&!S.votes[uid])o.unshift({k:'votes',id:uid});
+ return o.concat(Object.keys(S.guests).filter(i=>inL(S.guests[i])).map(id=>({k:'guests',id}))).map(p=>({...p,v:S[p.k][p.id]||{},n:p.k=='guests'?S.guests[p.id].name||'Invité':names[p.id]||(p.id==uid?'Moi':'Joueur')}))};
+// une seule écriture à la fois par document, la dernière valeur gagne
+const dp=(k,id)=>k=='avis'?'data/users/'+uid+'/'+id:k+'/'+id;
+async function save(k,id){const q=k+'/'+id;if(pend[q]){pend[q]=2;return}pend[q]=1;sta();if(k=='votes'||k=='guests')do{pend[q]=1;await new Promise(r=>setTimeout(r,1500))}while(pend[q]==2);
+ try{for(let n=0;;n++){try{const d=S[k][id];d?await db.doc(dp(k,id)).set(d):await db.doc(dp(k,id)).delete();break}catch(e){if(e.code!='unavailable'||n>2)throw e;await new Promise(r=>setTimeout(r,500+Math.random()*900))}}
+  const again=pend[q]==2;delete pend[q];if(again)return save(k,id);sta()}
+ catch(e){delete pend[q];if(e.code=='invalid_argument'){can=false;note();draw()}toast('Pas enregistré. Réessayez, ou passez en 4G si vous êtes nombreux sur le même wifi.');sta('Pas enregistré')}}
+const no=()=>toast(can===false?'Vous avez un accès en lecture seule.':'Connexion en cours…');
+function setV(f){if(!online())return no();const v={...blank(),...JSON.parse(JSON.stringify(vote()))};f(v);S[act.k][act.id]=v;save(act.k,act.id);draw()}
+function setR(id,f){if(!online())return no();const r={...(S.results[id]||{})};f(r);if(r.t12||r.t5||r.place)S.results[id]=r;else delete S.results[id];save('results',id);draw()}
+const av=(pid,id)=>{const x=S.avis[pid]?.m?.[id]||{};return{s:x.n>=1&&x.n<=10?Math.round(x.n):[1,2,3,4,5].includes(x.s)?x.s*2:0,q:arr(x.q).filter(i=>Q[i]),t:typeof x.t=='string'?x.t.slice(0,60):''}};
+function setA(id,f){if(!online())return no();const x=av(act.id,id),m={...(S.avis[act.id]?.m||{})};f(x);if(x.s||x.q.length||x.t)m[id]={n:x.s,q:x.q,t:x.t};else delete m[id];if(new TextEncoder().encode(JSON.stringify(m)).length>3600)return toast('Trop de bavardage : raccourcissez un commentaire.');S.avis[act.id]={m};save('avis',act.id);draw()}
+let cur=null;
+function avisUI(){if(!cur||!$('#fiche').open||!$('#av'))return;const x=act?av(act.id,cur):{s:0,q:[],t:''};
+ document.querySelectorAll('#av [data-s]').forEach(b=>{b.classList.toggle('y',+b.dataset.s<=x.s);b.setAttribute('aria-pressed',+b.dataset.s==x.s)});
+ document.querySelectorAll('#av [data-q]').forEach(b=>b.setAttribute('aria-pressed',x.q.includes(+b.dataset.q)));
+ const t=$('#avt');if(document.activeElement!=t)t.value=x.t;
+}
+const ph=(m,x='')=>`<i>${esc(m.name[0])}</i><img src="photos/${m.id}.webp" alt="${esc(m.name)}" onerror="this.remove()">${x}`;
+const rn=()=>tab=='top-12'?1:tab=='top-5'?2:3;
+function sel(){const n=rn();return mode=='res'?(n==1?t12():n==2?t5():pl()):n==1?arr(vote().r1):n==2?arr(vote().r2).filter(i=>S.results[i]?.t12):arr(vote().r3).map(i=>S.results[i]?.t5?i:null)}
+function card(m,n){return `<article class="card" data-id="${m.id}"><button class="ph" data-f="${m.id}" aria-label="Voir la fiche de ${esc(m.name)}">${ph(m,'<span class="sash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.500 4.500L19 7"/></svg></span>')}</button><div class="tx"><h3>${esc(m.region)}</h3><p>${esc(m.name)}<br>${m.age} ans, ${m.h} m</p><p class="mv"></p></div>${n<3?`<div class="act"><button class="pick" data-p="${m.id}"></button>${n==1&&mode=='vote'?`<button class="fav" data-v="${m.id}" aria-label="Ma Miss France : ${esc(m.name)}" title="Ma Miss France">${CR}</button>`:''}</div>`:`<div class="rank">${PL.map((l,i)=>`<button data-k="${i}" data-m="${m.id}" aria-label="${l}" title="${l}">${i?i+(i==1?'re':'e'):CR}</button>`).join('')}</div>`}</article>`}
+const H={1:['Qui passe dans les 12 ?','Choisissez vos 12 demi-finalistes. La couronne désigne votre Miss France : un seul choix, avant l\'annonce des 12, pour 5 points de bonus.'],2:['Qui va en finale ?','Parmi les 12 demi-finalistes, choisissez vos 5 finalistes.'],3:['Votre classement final','La couronne pour Miss France, puis de la 1re à la 4e dauphine.']};
+const HR={1:'Touchez les 12 demi-finalistes au fur et à mesure de l\'annonce. Dès la première, les votes du top 12 sont fermés.',2:'Touchez les 5 finalistes annoncées. Dès la première, les votes du top 5 sont fermés.',3:'Donnez sa place à chaque finaliste. Dès la première, les votes du classement sont fermés.'};
+function draw(){
+ $('#tabs').innerHTML=TABS.map(([h,a,b])=>`<button data-t="${h}" aria-current="${tab==h}">${a}<small>${b}</small></button>`).join('');
+ const P=players(),ml=mine();$('#lg').innerHTML=uid?ml.map(i=>`<button data-l="${esc(i)}" aria-pressed="${i==LG}">${esc(S.leagues[i].n)}</button>`).join('')+'<button id="nl">+ Ligue</button>'+(LG&&S.leagues[LG]?'<button id="cp">Copier le lien d\'invitation</button>':''):'';
+ $('#who').innerHTML=uid?P.map(p=>{const mine=p.k=='guests'||p.id==uid,t=score(p.v).t;return `<button ${mine?'':'disabled style="opacity:1"'} data-a="${p.k}/${esc(p.id)}" aria-pressed="${!!act&&act.k==p.k&&act.id==p.id}">${esc(p.n)}<b>${t} pt${t>1?'s':''}</b></button>`}).join('')+(can===false?'':'<button id="plus">+ Joueur</button>'):'';
+ if(tab=='scores'){key='';mode='vote';$('#bar').hidden=true;avisUI();return scores(P)}
+ $('#bar').hidden=false;const n=rn(),op=isOpen(n);
+ const k=[tab,mode,op,n>1?t12()+'|'+(n>2?t5():''):''].join();
+ if(k!=key){key=k;const list=n==1?ids:n==2?t12():t5();
+  $('#view').innerHTML=`<div class="top"><div><h2>${mode=='res'?'Résultats officiels':H[n][0]}</h2><p>${mode=='res'?HR[n]:H[n][1]}</p></div><div class="seg"><button data-m0="vote" aria-pressed="${mode=='vote'}">Voter</button><button data-m0="res" aria-pressed="${mode=='res'}">Saisir les résultats</button></div></div><div id="lk" class="note" hidden></div>`+
+  (op?`<div id="${n==3?'g5':'g'}" class="${mode=='res'?'res':''}"><div class="grid">${list.map(i=>card(M[i],n)).join('')}</div></div>`:
+  `<div class="empty"><h3>${n==2?'On attend les 12 demi-finalistes':'On attend les 5 finalistes'}</h3><p>Dès leur annonce à l'antenne, l'un de vous les saisit et le vote s'ouvre ici pour tout le monde.</p><button class="go" data-go="${n==2?'top-12':'top-5'}">Saisir les ${n==2?'12':'5'}</button></div>`)}
+ const s=sel(),lk=mode=='vote'&&lock(n),max=n==1?12:5,fl=lock(1);
+ $('#lk').hidden=!(lk&&op);$('#lk').textContent='Les votes de ce tour sont fermés : les résultats tombent. Vos choix restent affichés.';
+ document.querySelectorAll('.card').forEach(c=>{const i=c.dataset.id,on=s.includes(i),mv=c.querySelector('.mv'),x=act?av(act.id,i):null;mv.textContent=x&&(x.s||x.q.length||x.t)?(x.s?x.s+' / 10 ':'')+(x.t||Q[x.q[0]]||''):'';c.classList.toggle('on',on);const p=c.querySelector('.pick');
+  if(p){p.setAttribute('aria-pressed',on);p.textContent=mode=='res'?(on?'Qualifiée':'Annoncée ?'):on?'Choisie':'Choisir';p.disabled=lk}
+  const f=c.querySelector('.fav');if(f){f.setAttribute('aria-pressed',vote().fav===i);f.disabled=fl}
+  c.querySelectorAll('.rank button').forEach(b=>{b.setAttribute('aria-pressed',s[+b.dataset.k]===i);b.disabled=lk})});
+ const c=s.filter(Boolean).length;$('#cnt').textContent=op?c+' / '+max:'';
+ avisUI();const nx=$('#next');nx.hidden=!(mode=='res'&&c==max&&op);nx.textContent=n==3?'Voir les points':'Tour suivant';sta()}
+function sta(t){if(t){$('#sta').textContent=t;return}const n=rn(),w=act&&players().find(p=>p.k==act.k&&p.id==act.id);
+ $('#sta').textContent=!online()?(can===false?'Lecture seule':dead?'Hors ligne':'Connexion…'):Object.keys(pend).length?'Enregistrement…':!isOpen(n)?'Ce tour n\'est pas encore ouvert':mode=='res'?'Résultats partagés avec tous':lock(n)?'Votes fermés':`Choix de ${w?w.n:'…'}, enregistrés automatiquement`}
+function scores(P){const p=pl(),w=p[0]&&M[p[0]];P=P.map(x=>({...x,s:score(x.v)})).sort((a,b)=>b.s.t-a.s.t);const best=P[0]?.s.t||0,top=P.filter(x=>x.s.t==best&&best>0);const a=t12(),b=t5(),all=p.every(Boolean);
+ const ch=(l,ok,done)=>l.filter(Boolean).map(i=>`<span class="${ok(i)?'ok':done?'ko':''}">${esc(M[i]?.region)}</span>`).join('')||'Aucun choix';
+ const hid=(l,m)=>`${l.filter(Boolean).length} / ${m} choisies, dévoilées quand les résultats tombent`;
+ const row=(t,m,pts,h)=>`<div class="r"><b>${t}<small>${pts} / ${m} pts</small></b><div class="chips">${h}</div></div>`;
+ $('#view').innerHTML=`<div class="top"><div><h2>${all&&top.length?(top.length>1?'Égalité : ':'Victoire : ')+top.map(x=>esc(x.n)).join(' et '):'Le match des pronostics'}</h2></div></div>`+
+ (w?`<div class="win"><button class="ph" data-f="${w.id}" aria-label="Voir la fiche">${ph(w)}</button><div><h3>${esc(w.name)}</h3><p>Miss ${esc(w.region)} est élue Miss France 2027.</p></div></div>`:'')+
+ (P.map(x=>{const v=x.v,me=act&&x.k==act.k&&x.id==act.id,r3=arr(v.r3);return `<section class="pl"><div class="ph2"><h3>${esc(x.n)}</h3><strong>${x.s.t} <small>/ 40</small></strong></div><div class="meter"><i style="width:${x.s.t/40*100}%"></i></div>`+
+ row('Top 12',12,x.s.r[0],lock(1)||me?ch(arr(v.r1),i=>a.includes(i),a.length==12):hid(arr(v.r1),12))+
+ row('Top 5',10,x.s.r[1],lock(2)||me?ch(arr(v.r2),i=>b.includes(i),b.length==5):hid(arr(v.r2),5))+
+ row('Classement',13,x.s.r[2],lock(3)||me?(r3.map((i,n)=>i&&M[i]?`<span class="${p[n]===i?'ok':p[n]?'ko':''}">${n?n+(n==1?'re':'e'):'Miss France'} : ${esc(M[i].region)}</span>`:'').join('')||'Aucun choix'):hid(r3,5))+
+ row('Ma Miss France',5,x.s.r[3],lock(1)||me?(v.fav&&M[v.fav]?ch([v.fav],i=>p[0]===i||b.includes(i),b.length==5):'Aucun choix'):v.fav?'Choisie, dévoilée plus tard':'Pas encore choisie')+
+ (x.k=='guests'&&can!==false?`<button class="ghost" style="margin-top:6px" data-del="${esc(x.id)}">Retirer ce joueur</button>`:'')+'</section>'}).join('')||'<div class="empty"><h3>Personne n\'a encore voté</h3><p>Ouvrez « Top 12 » pour faire vos premiers choix.</p></div>')+
+ (()=>{const l=act?ids.map(i=>({i,a:av(act.id,i)})).filter(x=>x.a.s).sort((a,b)=>b.a.s-a.a.s).slice(0,5):[];return l.length?`<section class="pl"><h3>Mes chouchoutes</h3><p style="margin:4px 0 12px;color:var(--soft)">Visible par vous seul.</p>${l.map(x=>`<div class="r"><b>${esc(M[x.i].region)}<small>${x.a.s} / 10</small></b><span>${[...x.a.q.map(i=>Q[i]),x.a.t].filter(Boolean).map(esc).join(' · ')}</span></div>`).join('')}</section>`:''})()+
+ `<section class="pl"><h3 style="margin-bottom:12px">Comment on marque</h3><ul class="rules"><li><b>1 point</b> par demi-finaliste trouvée dans les 12.</li><li><b>2 points</b> par finaliste trouvée dans les 5.</li><li><b>5 points</b> si vous placez la bonne Miss France au classement final, <b>2 points</b> par dauphine à sa place exacte.</li><li><b>Bonus « Ma Miss France »</b>, choisie avant l'annonce des 12 : 5 points si elle gagne, 2 si elle finit dans les 5.</li><li>Chaque tour se ferme dès que son premier résultat est saisi. Les choix des autres restent cachés sur la page jusque-là.</li></ul></section>`}
+function fiche(id){const m=M[id],vis=[...document.querySelectorAll('.card')].map(c=>c.dataset.id),l=vis.includes(id)?vis:ids,i=l.indexOf(id),D=$('#fiche');
+ D.innerHTML=`<div class="f"><div class="ph">${ph(m)}</div><div class="b"><div><h2>${esc(m.name)}</h2><p>Miss ${esc(m.region)}</p></div><div id="av"><div class="stars" role="group" aria-label="Votre note sur 10">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-s="${n}" aria-label="${n} sur 10">${n}</button>`).join('')}</div><div class="qs">${Q.map((t,i)=>`<button data-q="${i}">${esc(t)}</button>`).join('')}</div><input id="avt" maxlength="60" placeholder="Votre commentaire" aria-label="Votre commentaire" autocomplete="off"><p class="pv">Pour vous seul : vos notes restent sur ce téléphone.</p></div><dl><dt>Âge</dt><dd>${m.age} ans</dd><dt>Taille</dt><dd>${m.h} m</dd><dt>Métier</dt><dd>${esc(m.job)}</dd><dt>Vit à</dt><dd>${esc(m.town)}</dd><dt>Élue le</dt><dd>${esc(m.el)}</dd>${m.cg?`<dt>Culture générale</dt><dd>${esc(m.cg)}</dd>`:''}${m.cause?`<dt>Sa cause</dt><dd>${esc(m.cause)}</dd>`:''}</dl><p>${esc(m.bio)}</p><p><a href="https://miss-france.fr/concours/candidates/${m.id}">Sa page officielle</a></p><div class="nv"><button data-f="${l[(i+l.length-1)%l.length]}">Précédente</button><button data-f="${l[(i+1)%l.length]}">Suivante</button><button data-x="1">Fermer</button></div></div></div>`;
+ if(!D.open)D.showModal();D.scrollTop=0;cur=id;avisUI()}
+function goTab(t){tab=t;if(location.hash!='#'+t)location.hash=t;scrollTo(0,0);draw()}
+document.addEventListener('click',e=>{if(e.target.id=='fiche')return $('#fiche').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset,n=rn(),max=n==1?12:5;
+ if(d.t){mode='vote';goTab(d.t)}
+ else if(d.s)setA(cur,x=>{x.s=x.s==+d.s?0:+d.s});
+ else if(d.q)setA(cur,x=>{const i=+d.q;x.q=x.q.includes(i)?x.q.filter(j=>j!=i):[...x.q,i].slice(-3)});
+ else if(d.f)fiche(d.f);else if(d.x)$('#fiche').close();
+ else if(d.a){const[k,...r]=d.a.split('/');act={k,id:r.join('/')};mode='vote';draw()}
+ else if(d.l){LG=d.l;if(act?.k=='guests'&&!inL(S.guests[act.id]))act={k:'votes',id:uid};draw()}
+ else if(b.id=='nl')$('#lig').showModal();else if(b.id=='lx')$('#lig').close();
+ else if(b.id=='cp'){const u=location.origin+location.pathname+'?ligue='+LG;navigator.clipboard.writeText(u).then(()=>toast('Lien copié. Collez-le dans votre groupe.'),()=>note('Lien de la ligue : '+u))}
+ else if(b.id=='plus')$('#add').showModal();else if(b.id=='gx')$('#add').close();
+ else if(d.m0){mode=d.m0;draw()}
+ else if(d.go){mode='res';goTab(d.go)}
+ else if(b.id=='next'){mode='vote';goTab(n==1?'top-5':n==2?'classement':'scores')}
+ else if(d.del){const id=d.del;if(d.sure){if(!online())return no();if(act?.id==id)act={k:'votes',id:uid};delete S.guests[id];save('guests',id);draw()}else{d.sure=1;b.textContent='Confirmer : ses votes seront effacés'}}
+ else if(d.p){const id=d.p,on=sel().includes(id);if(!on&&sel().length>=max)return toast(`Déjà ${max}. Retirez-en une d'abord.`);
+  if(mode=='res')setR(id,r=>{if(n==1){r.t12=!on;if(on){r.t5=false;r.place=0}}else{r.t5=!on;if(on)r.place=0}});
+  else setV(v=>{const f=n==1?'r1':'r2',cur=arr(v[f]).filter(i=>n==1||S.results[i]?.t12);v[f]=on?cur.filter(i=>i!=id):[...cur,id]})}
+ else if(d.v)setV(v=>{v.fav=v.fav===d.v?null:d.v});
+ else if(d.k){const i=+d.k,id=d.m;if(mode=='res'){const was=S.results[id]?.place===i+1,old=pl()[i];if(old&&old!=id)setR(old,r=>{r.place=0});setR(id,r=>{r.place=was?0:i+1})}
+  else setV(v=>{const a=[0,1,2,3,4].map(x=>arr(v.r3)[x]||null),was=a[i]===id,c=a.map(x=>x===id?null:x);if(!was)c[i]=id;v.r3=c})}});
+$('#add form').addEventListener('submit',e=>{e.preventDefault();const n=$('#gname').value.trim();if(!n)return;if(!online())return no();const id='g'+Date.now().toString(36);S.guests[id]={name:n,...blank(),l:LG?[LG]:[]};save('guests',id);act={k:'guests',id};$('#gname').value='';$('#add').close();draw()});
+$('#fiche').addEventListener('input',e=>{if(e.target.id=='avt')setA(cur,x=>{x.t=e.target.value.trim()})});
+$('#lig form').addEventListener('submit',e=>{e.preventDefault();const n=$('#ln').value.trim();if(!n)return;if(!online())return no();const i=(n.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase().slice(0,24)+'-'+Math.random().toString(36).slice(2,6)).replace(/^-/,'');S.leagues[i]={n};save('leagues',i);enter(i);$('#ln').value='';$('#lig').close();toast('Ligue créée. Copiez son lien pour inviter le groupe.')});
+function enter(i){LG=i;const v={...blank(),...JSON.parse(JSON.stringify(S.votes[uid]||{}))};if(!arr(v.l).includes(i)){v.l=[...arr(v.l),i];S.votes[uid]=v;save('votes',uid)}draw()}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]==h)&&h!=tab){tab=h;draw()}});
+function note(t){const m=can===false?'Vous voyez la partie mais ne pouvez pas voter. Demandez à la personne qui partage la page de vous donner le rôle Éditeur, ou votez sur son téléphone avec « + Joueur ».':t||'';$('#msg').textContent=m;$('#msg').hidden=!m}
+async function nm(){if(!user)return;const l=[...new Set(Object.keys(S.votes).concat(uid||[]))];try{const p=await user.profiles(l);let c=0;for(const i of l){const x=p[i]?.name;if(x){const f=x;if(names[i]!=f){names[i]=f;c=1}}}if(c)draw()}catch{}}
+async function start(){if(TABS.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);draw();
+ const off=t=>{dead=true;note(t);draw()};
+ if(!window.claude?.use)return off('Rechargez la page pour jouer.');
+ const slow=setTimeout(()=>note('La connexion prend du temps. Les votes s\'ouvriront dès qu\'elle répond.'),10000);
+ [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ uid=user?await user.id():null;
+ if(!db||!uid){clearTimeout(slow);return off('Rechargez la page pour jouer.')}
+ try{can=await user.can('data.write')}catch{}
+ act={k:'votes',id:uid};note();
+ for(const k of ['leagues','votes','guests','results','avis'])db.collection(k=='avis'?'data/users/'+uid:k).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});for(const q in pend){const[a,...r]=q.split('/'),i=r.join('/');if(a==k){if(S[k][i])o[i]=S[k][i];else delete o[i]}}
+   S[k]=o;if(!s.metadata.fromCache)ready[k]=1;if(act.k=='guests'&&k=='guests'&&!o[act.id])act={k:'votes',id:uid};if(ready.votes&&ready.guests&&ready.results){clearTimeout(slow);note();if(!joined){joined=true;if(LG&&S.leagues[LG])enter(LG);else LG=mine()[0]||null}}draw();if(k=='votes')nm()},()=>{clearTimeout(slow);off('La connexion est perdue. Rechargez la page.')});
+ nm()}
+start();
+}
+</script></body></html>
