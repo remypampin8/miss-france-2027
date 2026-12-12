@@ -87,10 +87,12 @@ dialog a{color:#8d1238}.nv{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.
 const T=new URLSearchParams(location.search).get('t')||"miss27-ff79edd6e8be8261c1",U='https://ntfy.sh/'+T,st={},L=[],seen=new Set();let loaded=false,last='',me=null;
 const $=s=>document.querySelector(s),W=ms=>new Promise(r=>setTimeout(r,ms));
 const fire=k=>loaded&&L.filter(l=>l.k==k).forEach(l=>l.f({docs:Object.keys(st).filter(p=>p.startsWith(k+'/')).map(p=>({id:p.slice(k.length+1),data:()=>st[p]})),metadata:{fromCache:false}}));
+// une page restée sur l'ancienne version a écrit un résultat : la page de Rémy renvoie le bon
+const bad=new Set();let ft;function fix(){clearTimeout(ft);ft=setTimeout(async()=>{if(!loaded||me!='remy')return;for(const q of [...bad]){bad.delete(q);try{await put(q,st[q]||null)}catch{bad.add(q)}}},400)}
 const okP=p=>/^(votes|guests|results|leagues)\/[\w-]{1,60}$/.test(p);
-function take(m,quiet){if(m.event!='message'||seen.has(m.id))return;seen.add(m.id);last=m.id;try{const x=JSON.parse(m.message);if(!okP(x.p))return;if(x.d&&typeof x.d=='object')st[x.p]=x.d;else delete st[x.p];if(!quiet)fire(x.p.split('/')[0])}catch{}}
+function take(m,quiet){if(m.event!='message'||seen.has(m.id))return;seen.add(m.id);last=m.id;try{const x=JSON.parse(m.message);if(!okP(x.p))return;if(x.p.startsWith('results/')){if(x.by!='remy'&&m.time>1797111671){bad.add(x.p);fix();return}bad.delete(x.p)}if(x.d&&typeof x.d=='object')st[x.p]=x.d;else delete st[x.p];if(!quiet)fire(x.p.split('/')[0])}catch{}}
 async function poll(){const t=await(await fetch(U+'/json?poll=1&since='+(last||'all'))).text();t.split('\n').filter(Boolean).forEach(l=>{try{take(JSON.parse(l),1)}catch{}})}
-async function put(p,d){const r=await fetch(U,{method:'POST',body:JSON.stringify({p,d})}).catch(()=>null);if(!r||!r.ok)throw{code:'unavailable'};st[p]=d;if(!d)delete st[p];fire(p.split('/')[0])}
+async function put(p,d){const r=await fetch(U,{method:'POST',body:JSON.stringify(p.startsWith('results/')?{p,d,by:me}:{p,d})}).catch(()=>null);if(!r||!r.ok)throw{code:'unavailable'};st[p]=d;if(!d)delete st[p];fire(p.split('/')[0])}
 const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const boot=(async()=>{for(let n=0;;n++){try{await poll();break}catch{await W(Math.min(8000,1000*2**n))}}loaded=true;
  const es=new EventSource(U+'/sse?since='+(last||'all'));es.onmessage=e=>{try{take(JSON.parse(e.data))}catch{}};
@@ -107,6 +109,7 @@ const boot=(async()=>{for(let n=0;;n++){try{await poll();break}catch{await W(Mat
 const PV='data/users/',pr=()=>{try{return JSON.parse(localStorage.missAvis||'{}')}catch{return{}}},pf=k=>L.filter(l=>l.k==k).forEach(l=>l.f({docs:Object.entries(pr()).filter(([p])=>p.startsWith(k+'/')).map(([p,d])=>({id:p.slice(k.length+1),data:()=>d})),metadata:{fromCache:false}})),pw=async(p,d)=>{const o=pr();if(d)o[p]=d;else delete o[p];try{localStorage.missAvis=JSON.stringify(o)}catch{throw{code:'full'}}pf(p.slice(0,p.lastIndexOf('/')))};
 const db={doc:p=>p.startsWith(PV)?{set:d=>pw(p,d),delete:()=>pw(p,null)}:({set:d=>put(p,d),delete:()=>put(p,null)}),collection:k=>({onSnapshot:f=>{L.push({k,f});boot.then(()=>k.startsWith(PV)?pf(k):fire(k))}})};
 const user={id:()=>boot.then(()=>me),can:async()=>true,profiles:async l=>Object.fromEntries(l.map(i=>[i,{name:String(st['votes/'+i]?.n||'')}]))};
+window.missFix=fix;
 window.claude={use:async n=>n=='db'?db:user}
 }
 </script>
@@ -119,7 +122,7 @@ const CR='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 17 1.5 5l6 5L1
 const TABS=[['top-12','Top 12','12 sur 31'],['top-5','Top 5','5 sur 12'],['classement','Final','Classement'],['scores','Points','Le match']];
 const PL=['Miss France','1re dauphine','2e dauphine','3e dauphine','4e dauphine'];
 const Q=['Ça dégage !','Elle déboîte','Peut mieux faire','Presque aussi belle que ma femme','Elle plie les draps-housses du premier coup','Je lui confie mon chat et mon code wifi','Elle range le caddie des autres','Jean-Pierre Foucault a cligné deux fois','Validée par ma grand-mère et par le notaire','Présidente du syndic en deux réunions','La paix dans le monde, mais avec un tableau Excel','Je la suivrais dans un Ikea un samedi','Elle dit bonjour dans les salles d\'attente','Elle a lu les conditions générales','Même le jury a rentré le ventre','Mon beau-père la préfère déjà à moi'];
-const LP=new URLSearchParams(location.search).get('ligue');let LG=/^[\w-]{1,60}$/.test(LP||'')?LP:null,joined=false;
+const LP=new URLSearchParams(location.search).get('ligue');let adm=false;let LG=/^[\w-]{1,60}$/.test(LP||'')?LP:null,joined=false;
 const mine=()=>arr(S.votes[uid]?.l).filter(i=>S.leagues[i]),inL=v=>!LG||arr(v?.l).includes(LG);
 let S={votes:{},guests:{},results:{},avis:{},leagues:{}},ready={votes:0,guests:0,results:0},names={},uid=null,act=null,mode='vote',tab='top-12',db=null,user=null,can=null,dead=false,key='',pend={},tt;
 const t12=()=>ids.filter(i=>S.results[i]?.t12),t5=()=>ids.filter(i=>S.results[i]?.t5),pl=()=>[1,2,3,4,5].map(p=>ids.find(i=>S.results[i]?.place===p)||null);
@@ -144,7 +147,7 @@ async function save(k,id){const q=k+'/'+id;if(pend[q]){pend[q]=2;return}pend[q]=
  catch(e){delete pend[q];if(e.code=='invalid_argument'){can=false;note();draw()}toast('Pas enregistré. Réessayez, ou passez en 4G si vous êtes nombreux sur le même wifi.');sta('Pas enregistré')}}
 const no=()=>toast(can===false?'Vous avez un accès en lecture seule.':'Connexion en cours…');
 function setV(f){if(!online())return no();const v={...blank(),...JSON.parse(JSON.stringify(vote()))};f(v);S[act.k][act.id]=v;save(act.k,act.id);draw()}
-function setR(id,f){if(!online())return no();const r={...(S.results[id]||{})};f(r);if(r.t12||r.t5||r.place)S.results[id]=r;else delete S.results[id];save('results',id);draw()}
+function setR(id,f){if(!adm)return toast('Seul Rémy peut saisir les résultats.');if(!online())return no();const r={...(S.results[id]||{})};f(r);if(r.t12||r.t5||r.place)S.results[id]=r;else delete S.results[id];save('results',id);draw()}
 const av=(pid,id)=>{const x=S.avis[pid]?.m?.[id]||{};return{s:x.n>=1&&x.n<=10?Math.round(x.n):[1,2,3,4,5].includes(x.s)?x.s*2:0,q:arr(x.q).filter(i=>Q[i]),t:typeof x.t=='string'?x.t.slice(0,60):''}};
 function setA(id,f){if(!online())return no();const x=av(act.id,id),m={...(S.avis[act.id]?.m||{})};f(x);if(x.s||x.q.length||x.t)m[id]={n:x.s,q:x.q,t:x.t};else delete m[id];if(new TextEncoder().encode(JSON.stringify(m)).length>3600)return toast('Trop de bavardage : raccourcissez un commentaire.');S.avis[act.id]={m};save('avis',act.id);draw()}
 let cur=null;
@@ -165,11 +168,11 @@ function draw(){
  $('#who').innerHTML=uid?P.map(p=>{const mine=p.k=='guests'||p.id==uid,t=score(p.v).t;return `<button ${mine?'':'disabled style="opacity:1"'} data-a="${p.k}/${esc(p.id)}" aria-pressed="${!!act&&act.k==p.k&&act.id==p.id}">${esc(p.n)}<b>${t} pt${t>1?'s':''}</b></button>`}).join('')+(can===false?'':'<button id="plus">+ Joueur</button>'):'';
  if(tab=='scores'){key='';mode='vote';$('#bar').hidden=true;avisUI();return scores(P)}
  $('#bar').hidden=false;const n=rn(),op=isOpen(n);
- const k=[tab,mode,op,n>1?t12()+'|'+(n>2?t5():''):''].join();
+ const k=[adm,tab,mode,op,n>1?t12()+'|'+(n>2?t5():''):''].join();
  if(k!=key){key=k;const list=n==1?ids:n==2?t12():t5();
-  $('#view').innerHTML=`<div class="top"><div><h2>${mode=='res'?'Résultats officiels':H[n][0]}</h2><p>${mode=='res'?HR[n]:H[n][1]}</p></div><div class="seg"><button data-m0="vote" aria-pressed="${mode=='vote'}">Voter</button><button data-m0="res" aria-pressed="${mode=='res'}">Saisir les résultats</button></div></div><div id="lk" class="note" hidden></div>`+
+  $('#view').innerHTML=`<div class="top"><div><h2>${mode=='res'?'Résultats officiels':H[n][0]}</h2><p>${mode=='res'?HR[n]:H[n][1]}</p></div>${adm?`<div class="seg"><button data-m0="vote" aria-pressed="${mode=='vote'}">Voter</button><button data-m0="res" aria-pressed="${mode=='res'}">Saisir les résultats</button></div>`:''}</div><div id="lk" class="note" hidden></div>`+
   (op?`<div id="${n==3?'g5':'g'}" class="${mode=='res'?'res':''}"><div class="grid">${list.map(i=>card(M[i],n)).join('')}</div></div>`:
-  `<div class="empty"><h3>${n==2?'On attend les 12 demi-finalistes':'On attend les 5 finalistes'}</h3><p>Dès leur annonce à l'antenne, l'un de vous les saisit et le vote s'ouvre ici pour tout le monde.</p><button class="go" data-go="${n==2?'top-12':'top-5'}">Saisir les ${n==2?'12':'5'}</button></div>`)}
+  `<div class="empty"><h3>${n==2?'On attend les 12 demi-finalistes':'On attend les 5 finalistes'}</h3><p>Dès leur annonce à l'antenne, ${adm?'saisissez-les':'Rémy les saisit'} et le vote s'ouvre ici pour tout le monde.</p>${adm?`<button class="go" data-go="${n==2?'top-12':'top-5'}">Saisir les ${n==2?'12':'5'}</button>`:''}</div>`)}
  const s=sel(),lk=mode=='vote'&&lock(n),max=n==1?12:5,fl=lock(1);
  $('#lk').hidden=!(lk&&op);$('#lk').textContent='Les votes de ce tour sont fermés : les résultats tombent. Vos choix restent affichés.';
  document.querySelectorAll('.card').forEach(c=>{const i=c.dataset.id,on=s.includes(i),mv=c.querySelector('.mv'),x=act?av(act.id,i):null;mv.textContent=x&&(x.s||x.q.length||x.t)?(x.s?x.s+' / 10 ':'')+(x.t||Q[x.q[0]]||''):'';c.classList.toggle('on',on);const p=c.querySelector('.pick');
@@ -193,7 +196,7 @@ function scores(P){const p=pl(),w=p[0]&&M[p[0]];P=P.map(x=>({...x,s:score(x.v)})
  row('Ma Miss France',10,x.s.r[3],lock(1)||me?(v.fav&&M[v.fav]?ch([v.fav],i=>p[0]===i||b.includes(i),b.length==5):'Aucun choix'):v.fav?'Choisie, dévoilée plus tard':'Pas encore choisie')+
  (x.k=='guests'&&can!==false?`<button class="ghost" style="margin-top:6px" data-del="${esc(x.id)}">Retirer ce joueur</button>`:'')+'</section>'}).join('')||'<div class="empty"><h3>Personne n\'a encore voté</h3><p>Ouvrez « Top 12 » pour faire vos premiers choix.</p></div>')+
  (()=>{const l=act?ids.map(i=>({i,a:av(act.id,i)})).filter(x=>x.a.s).sort((a,b)=>b.a.s-a.a.s).slice(0,5):[];return l.length?`<section class="pl"><h3>Mes chouchoutes</h3><p style="margin:4px 0 12px;color:var(--soft)">Visible par vous seul.</p>${l.map(x=>`<div class="r"><b>${esc(M[x.i].region)}<small>${x.a.s} / 10</small></b><span>${[...x.a.q.map(i=>Q[i]),x.a.t].filter(Boolean).map(esc).join(' · ')}</span></div>`).join('')}</section>`:''})()+
- `<section class="pl"><h3 style="margin-bottom:12px">Comment on marque</h3><ul class="rules"><li><b>1 point</b> par demi-finaliste trouvée dans les 12.</li><li><b>2 points</b> par finaliste trouvée dans les 5.</li><li><b>5 points</b> si vous placez la bonne Miss France au classement final, <b>2 points</b> par dauphine à sa place exacte.</li><li><b>Bonus « Ma Miss France »</b>, choisie avant l'annonce des 12 : 10 points si elle gagne, 3 si elle finit dans les 5.</li><li>Chaque tour se ferme dès que son premier résultat est saisi. Les choix des autres restent cachés sur la page jusque-là.</li></ul></section>`}
+ `<section class="pl"><h3 style="margin-bottom:12px">Comment on marque</h3><ul class="rules"><li><b>1 point</b> par demi-finaliste trouvée dans les 12.</li><li><b>2 points</b> par finaliste trouvée dans les 5.</li><li><b>5 points</b> si vous placez la bonne Miss France au classement final, <b>2 points</b> par dauphine à sa place exacte.</li><li><b>Bonus « Ma Miss France »</b>, choisie avant l'annonce des 12 : 10 points si elle gagne, 3 si elle finit dans les 5.</li><li>Seul Rémy saisit les résultats. Chaque tour se ferme dès que le premier est saisi. Les choix des autres restent cachés sur la page jusque-là.</li></ul></section>`}
 function fiche(id){const m=M[id],vis=[...document.querySelectorAll('.card')].map(c=>c.dataset.id),l=vis.includes(id)?vis:ids,i=l.indexOf(id),D=$('#fiche');
  D.innerHTML=`<div class="f"><div class="ph">${ph(m)}</div><div class="b"><div><h2>${esc(m.name)}</h2><p>Miss ${esc(m.region)}</p></div><div id="av"><div class="stars" role="group" aria-label="Votre note sur 10">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-s="${n}" aria-label="${n} sur 10">${n}</button>`).join('')}</div><div class="qs">${Q.map((t,i)=>`<button data-q="${i}">${esc(t)}</button>`).join('')}</div><input id="avt" maxlength="60" placeholder="Votre commentaire" aria-label="Votre commentaire" autocomplete="off"><p class="pv">Pour vous seul : vos notes restent sur ce téléphone.</p></div><dl><dt>Âge</dt><dd>${m.age} ans</dd><dt>Taille</dt><dd>${m.h} m</dd><dt>Métier</dt><dd>${esc(m.job)}</dd><dt>Vit à</dt><dd>${esc(m.town)}</dd><dt>Élue le</dt><dd>${esc(m.el)}</dd>${m.cg?`<dt>Culture générale</dt><dd>${esc(m.cg)}</dd>`:''}${m.cause?`<dt>Sa cause</dt><dd>${esc(m.cause)}</dd>`:''}</dl><p>${esc(m.bio)}</p><p><a href="https://miss-france.fr/concours/candidates/${m.id}">Sa page officielle</a></p><div class="nv"><button data-f="${l[(i+l.length-1)%l.length]}">Précédente</button><button data-f="${l[(i+1)%l.length]}">Suivante</button><button data-x="1">Fermer</button></div></div></div>`;
  if(!D.open)D.showModal();D.scrollTop=0;cur=id;avisUI()}
@@ -233,7 +236,7 @@ async function start(){if(TABS.some(t=>t[0]==location.hash.slice(1)))tab=locatio
  uid=user?await user.id():null;
  if(!db||!uid){clearTimeout(slow);return off('Rechargez la page pour jouer.')}
  try{can=await user.can('data.write')}catch{}
- act={k:'votes',id:uid};note();
+ adm=uid=='remy';window.missFix?.();act={k:'votes',id:uid};note();
  for(const k of ['leagues','votes','guests','results','avis'])db.collection(k=='avis'?'data/users/'+uid:k).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});for(const q in pend){const[a,...r]=q.split('/'),i=r.join('/');if(a==k){if(S[k][i])o[i]=S[k][i];else delete o[i]}}
    S[k]=o;if(!s.metadata.fromCache)ready[k]=1;if(act.k=='guests'&&k=='guests'&&!o[act.id])act={k:'votes',id:uid};if(ready.votes&&ready.guests&&ready.results){clearTimeout(slow);note();if(!joined){joined=true;if(LG&&S.leagues[LG])enter(LG);else LG=mine()[0]||null}}draw();if(k=='votes')nm()},()=>{clearTimeout(slow);off('La connexion est perdue. Rechargez la page.')});
  nm()}
